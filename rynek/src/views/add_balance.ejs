@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Doładuj konto</title></head>
+<body style="font-family: sans-serif; padding: 20px;">
+    <h1>Doładuj swój portfel </h1>
+    <p>Wpisz kwotę, którą chcesz dodać do swojego salda.</p>
+    <hr>
+    <form action="/client/add-balance" method="POST">
+        <input type="number" name="amount" step="0.01" min="1" placeholder="Kwota (np. 100)" required style="padding: 10px; width: 200px;">
+        <button type="submit" style="background: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;">
+            Doładuj teraz
+        </button>
+    </form>
+    <br>
+    <a href="/client/dashboard">← Wróć do panelu</a>
+</body>
+</html>

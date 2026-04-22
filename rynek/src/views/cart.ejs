@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head><title>Koszyk</title></head>
+<body style="font-family: sans-serif; padding: 20px;">
+    <h1>Twój Koszyk </h1>
+    <a href="/client/dashboard">← Wróć do giełdy</a>
+    <hr>
+
+    <% if (cartItems.length > 0) { %>
+        <table border="1" cellpadding="10" style="border-collapse: collapse; width: 100%;">
+            <thead>
+                <tr style="background: #eee;">
+                    <th>Produkt</th>
+                    <th>Cena</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% cartItems.forEach(item => { %>
+                    <tr>
+                        <td><%= item.name %></td>
+                        <td><%= item.price %> PLN</td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <h3>Suma do zapłaty: <span style="color: green;"><%= total %> PLN</span></h3>
+
+        <form action="/client/checkout" method="POST">
+            <button type="submit" style="background: #28a745; color: white; padding: 15px; border: none; cursor: pointer; font-size: 16px; border-radius: 5px;">
+                ZAPŁAĆ I ODBIERZ GRY
+            </button>
+        </form>
+    <% } else { %>
+        <p>Twój koszyk jest pusty. Dodaj jakieś gry!</p>
+    <% } %>
+</body>
+</html>

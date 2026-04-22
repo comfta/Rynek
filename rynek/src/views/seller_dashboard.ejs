@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Sprzedawcy</title>
+</head>
+<body>
+    <h1>Panel Zarządzania Sprzedażą</h1>
+    <a href="/auth/logout">Wyloguj się</a>
+    <hr>
+
+    <div style="margin-bottom: 20px;">
+    <a href="/seller/add-product" style="background-color: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+        + WYSTAW NOWY PRZEDMIOT
+    </a>
+</div>
+<div style="background: #e9ecef; padding: 10px; margin-bottom: 10px;">
+    <strong>Twoje zarobki: <%= balance %> PLN</strong>
+</div>
+
+    <h2>Twoje wystawione oferty:</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Nazwa</th>
+            <th>Cena</th>
+            <th>Akcje</th>
+        </tr>
+        <% if (products.length > 0) { %>
+            <% products.forEach(product => { %>
+                <tr>
+                    <td><%= product.id %></td>
+                    <td><%= product.name %></td>
+                    <td><%= product.price %> PLN</td>
+                    <td>
+                        <button>Edytuj</button>
+                        <button>Usuń</button>
+                    </td>
+                </tr>
+            <% }) %>
+        <% } else { %>
+            <tr>
+                <td colspan="4">Nie wystawiłeś jeszcze żadnych produktów.</td>
+            </tr>
+        <% } %>
+    </table>
+</body>
+</html>

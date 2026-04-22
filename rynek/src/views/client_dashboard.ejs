@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Klienta - Sklep</title>
+</head>
+<body>
+    <h1>Witaj w strefie Klienta!</h1>
+    <a href="/auth/logout">Wyloguj się</a>
+    <hr>
+
+    <div style="background: #f8f9fa; padding: 15px; border-bottom: 2px solid #dee2e6; margin-bottom: 20px;">
+    <strong>Twoje saldo: <span style="color: green;"><%= balance %> PLN</span></strong>
+    <a href="/client/add-balance" style="margin-left: 20px; color: #007bff; text-decoration: none; font-weight: bold;">
+        [ + Doładuj konto ]
+    </a>
+    | 
+    <a href="/client/cart" style="margin-left: 10px; text-decoration: none;">
+        🛒 Mój Koszyk (<%= cartCount %>)
+    </a>
+</div>
+
+    <form action="/client/dashboard" method="GET">
+        <input type="text" name="search" placeholder="Szukaj produktu...">
+        <select name="sort">
+            <option value="">Sortuj domyślnie</option>
+            <option value="price_asc">Cena: od najniższej</option>
+            <option value="price_desc">Cena: od najwyższej</option>
+        </select>
+        <button type="submit">Filtruj</button>
+    </form>
+
+    <h2>Dostępne produkty:</h2>
+    <ul>
+        <% if (products.length > 0) { %>
+            <% products.forEach(product => { %>
+                <li>
+                    <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+    <strong><%= product.name %></strong> - <%= product.price %> PLN
+    <p><%= product.description %></p>
+    
+    <a href="/client/add-to-cart/<%= product.id %>" 
+       style="background: #007bff; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px;">
+       Dodaj do koszyka
+    </a>
+</div>
+                </li>
+            <% }) %>
+        <% } else { %>
+            <p>Brak produktów w sklepie.</p>
+        <% } %>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Logowanie</title></head>
+<body>
+    <h2>Zaloguj się</h2>
+    <form action="/auth/login" method="POST">
+        <input type="text" name="username" placeholder="Login" required><br>
+        <input type="password" name="password" placeholder="Hasło" required><br>
+        <button type="submit">Zaloguj</button>
+    </form>
+    <p style="margin-top: 20px;">
+        Nie masz jeszcze konta? 
+        <a href="/auth/register" style="color: #007bff; text-decoration: none; font-weight: bold;">
+            Zarejestruj się tutaj
+        </a>
+    </p>
+</body>
+</html>
